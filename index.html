@@ -2,131 +2,64 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<title>Il Drago Buono del Castello</title>
+<title>Arion e il Castello delle Ombre</title>
 
 <style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        background-color: #111;
-        color: #f0f0f0;
-        margin: 0;
-        padding: 0;
-        line-height: 1.6;
-        text-align: center;
-    }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0c0c0c;
+    color: #f2f2f2;
+    line-height: 1.7;
+}
 
-    header {
-        background-image: url("https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb");
-        background-size: cover;
-        background-position: center;
-        padding: 40px 20px;
-    }
+header {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #000;
+}
 
-    h1 {
-        background-color: rgba(0,0,0,0.6);
-        display: inline-block;
-        padding: 15px;
-        border-radius: 10px;
-    }
+h1 {
+    font-size: 2em;
+}
 
-    main {
-        padding: 20px;
-        max-width: 800px;
-        margin: auto;
-        background-color: #1d1d1d;
-        border-radius: 10px;
-    }
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
 
-    button {
-        margin: 10px;
-        padding: 12px 20px;
-        font-size: 16px;
-        border-radius: 8px;
-        border: none;
-        cursor: pointer;
-        background-color: #444;
-        color: white;
-    }
+img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 20px 0;
+}
 
-    button:hover {
-        background-color: #666;
-    }
+button {
+    background-color: #2f4f4f;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    margin: 10px 5px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-    .translations button {
-        background-color: #2e5b60;
-    }
+button:hover {
+    background-color: #4f6f6f;
+}
+
+.audio-buttons button {
+    background-color: #3b3b6d;
+}
+
+hr {
+    margin: 30px 0;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Il Drago Buono del Castello Abbandonato</h1>
-</header>
-
-<main>
-    <p id="story">
-        In un castello medievale abbandonato vive un drago buono di nome Arion.
-        Il castello è buio e silenzioso, e Arion è rimasto intrappolato.
-        Ha bisogno del tuo aiuto per uscire e trovare un posto sicuro.
-        Cosa vuoi fare?
-    </p>
-
-    <div>
-        <button onclick="choosePath('torre')">Salire sulla torre</button>
-        <button onclick="choosePath('sotterranei')">Entrare nei sotterranei</button>
-    </div>
-
-    <hr>
-
-    <h3>🎧 Ascolta il testo</h3>
-    <button onclick="speak('it')">Italiano</button>
-
-    <div class="translations">
-        <button onclick="speak('en')">English</button>
-        <button onclick="speak('ar')">العربية</button>
-        <button onclick="speak('sq')">Shqip</button>
-    </div>
-</main>
-
-<script>
-let stories = {
-    start: {
-        it: "In un castello medievale abbandonato vive un drago buono di nome Arion...",
-        en: "In an abandoned medieval castle lives a kind dragon named Arion...",
-        ar: "يعيش تنين طيب يُدعى أريون في قلعة مهجورة...",
-        sq: "Në një kështjellë mesjetare të braktisur jeton një dragua i mirë..."
-    },
-
-    torre: {
-        it: "Dalla torre Arion vede una luce lontana. È l'uscita! Con il tuo aiuto vola via libero e felice.",
-        en: "From the tower Arion sees a distant light. It is the exit!",
-        ar: "من البرج يرى أريون ضوءًا بعيدًا، إنه المخرج!",
-        sq: "Nga kulla Arioni sheh një dritë të largët. Është dalja!"
-    },
-
-    sotterranei: {
-        it: "Nei sotterranei Arion trova una porta segreta che conduce fuori dal castello. È salvo!",
-        en: "In the underground tunnels Arion finds a secret door to freedom.",
-        ar: "في الأنفاق يجد أريون بابًا سريًا يقوده إلى الحرية.",
-        sq: "Në nëntokë Arioni gjen një derë sekrete që e nxjerr jashtë."
-    }
-};
-
-let currentText = stories.start;
-
-function choosePath(path) {
-    document.getElementById("story").innerText = stories[path].it;
-    currentText = stories[path];
-}
-
-function speak(lang) {
-    let text = currentText[lang];
-    let utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    speechSynthesis.speak(utterance);
-}
-</script>
-
-</body>
-</html>
